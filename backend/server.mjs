@@ -17,10 +17,8 @@ const PORT = process.env.PORT || 3001;
 // Middleware
 app.use(cors()); // Allow frontend to talk to backend
 app.use(express.json());
-// Serve frontend assets and pages statically when running locally
-if (!process.env.VERCEL) {
-    app.use(express.static(ROOT_DIR));
-}
+// Serve frontend assets and pages statically
+app.use(express.static(ROOT_DIR));
 
 // Curated fallbacks if GitHub rate limit is reached or network is unavailable
 const FALLBACK_ISSUES = {
@@ -223,6 +221,14 @@ app.post(['/api/match', '/match'], async (req, res) => {
         console.error("Match error:", e);
         res.status(500).json({ error: "Failed to generate match." });
     }
+});
+
+// SPA client routing fallback: serve index.html for non-API routes
+app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+        return next();
+    }
+    res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
 if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
