@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? path.join('/tmp', 'data') : path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'progress.json');
 
 /**
@@ -20,8 +20,15 @@ async function initStore() {
     try {
         await fs.access(DB_FILE);
     } catch {
-        // Create empty db object
-        await fs.writeFile(DB_FILE, JSON.stringify({}), 'utf-8');
+        // Create initial db object (seed from local data if available)
+        let initialData = '{}';
+        try {
+            const seedPath = path.join(__dirname, 'data', 'progress.json');
+            initialData = await fs.readFile(seedPath, 'utf-8');
+        } catch {
+            initialData = '{}';
+        }
+        await fs.writeFile(DB_FILE, initialData, 'utf-8');
     }
 }
 

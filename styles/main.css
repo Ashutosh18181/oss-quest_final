@@ -1517,6 +1517,36 @@ body.in-game {
 .term-line.success { color: #4af626; }
 .term-line.error { color: #ff5f56; }
 
+.term-line.error-helper {
+    background: rgba(255, 95, 86, 0.12);
+    border-left: 3px solid #ff5f56;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.term-line.error-helper .error-badge {
+    color: #ff8b85;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.term-line.error-helper .error-fix {
+    color: #ffd166;
+    margin-bottom: 4px;
+}
+.term-line.error-helper .error-suggestion {
+    color: #06d6a0;
+}
+.term-line.error-helper code {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #4af626;
+    font-family: monospace;
+    font-weight: bold;
+}
+
 .terminal-input-line {
     display: flex;
     align-items: center;

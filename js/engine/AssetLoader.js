@@ -22,8 +22,8 @@ export class AssetLoader {
                 const img = new Image();
                 img.crossOrigin = "Anonymous"; // just in case
                 img.onload = () => {
-                    // Remove white background for generated sprites
-                    if (key.includes('sprite')) {
+                    // Remove white background for generated sprites & character portraits
+                    if (key.includes('sprite') || ['player', 'borin', 'elda', 'fenwick', 'maren', 'oren', 'voss'].includes(key)) {
                         const tempCanvas = document.createElement('canvas');
                         tempCanvas.width = img.width;
                         tempCanvas.height = img.height;

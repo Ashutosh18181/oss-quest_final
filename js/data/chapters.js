@@ -11,15 +11,15 @@ export { JAVA_CHAPTERS, DSA_CHAPTERS };
 export const CHAPTERS = [
     {
         id: 1,
-        title: 'What Is Git & GitHub?',
-        title_hi: 'Git और GitHub क्या हैं?',
-        title_od: 'Git ଏବଂ GitHub କ’ଣ?',
+        title: 'Git & GitHub Fundamentals',
+        title_hi: 'Git और GitHub की बुनियादी बातें',
+        title_od: 'Git ଏବଂ GitHub ମୌଳିକ ତଥ୍ୟ',
         subtitle: 'The notebook that remembers everything',
         subtitle_hi: 'वह नोटबुक जो सब कुछ याद रखती है',
         subtitle_od: 'ସବୁକିଛି ମନେ ରଖୁଥିବା ଡାଏରୀ',
         xpReward: 50,
         icon: '📓',
-        description: 'Understand what version control means and why developers use Git and GitHub — no coding required.',
+        description: 'Meet Borin and Apprentice Pip at The Forge to master Version Control, Git snapshots, GitHub, repositories, and README maps.',
         content: [
             {
                 heading: 'Version control in plain words',
@@ -27,162 +27,150 @@ export const CHAPTERS = [
             },
             {
                 heading: 'Git: the history machine',
-                body: `<span class="jargon" data-term="git">Git</span> is a tool that runs on your computer. Every time you save a snapshot of your work, Git remembers exactly what changed, when, and who did it. These snapshots are called <span class="jargon" data-term="commit">commits</span>. You can always go back to any earlier snapshot — nothing is ever truly lost.`
+                body: `<span class="jargon" data-term="git">Git</span> is a tool that runs on your computer. Every time you save a snapshot of your work, Git remembers exactly what changed, when, and who did it. These snapshots are called <span class="jargon" data-term="commit">commits</span>. You can always go back to any earlier checkpoint — nothing is ever truly lost.`
             },
             {
                 heading: 'GitHub: the shared shelf',
-                body: `<span class="jargon" data-term="github">GitHub</span> is a website where people store their Git projects so others can see, copy, and contribute to them. Think of it as a public library shelf — anyone can read the books, and if you want to suggest an edit, there's a process for that.`
+                body: `<span class="jargon" data-term="github">GitHub</span> is a website where people store their Git projects so others can see, copy, and contribute to them. Think of it as a public library shelf where developers across the world collaborate.`
             },
             {
                 heading: 'Repository = project folder',
-                body: `A <span class="jargon" data-term="repository">repository</span> (or "repo") is just a project folder tracked by Git. It contains the code files, a history of every change, and usually a <span class="jargon" data-term="readme">README</span> file that explains what the project is about.`
+                body: `A <span class="jargon" data-term="repository">repository</span> (or "repo") is just a project folder tracked by Git. It contains the code files, a history of every change, and a <span class="jargon" data-term="readme">README</span> file that serves as your project roadmap.`
             }
         ]
     },
     {
         id: 2,
-        title: 'Forking & Cloning',
-        title_hi: 'फ़ोर्किंग और क्लोनिंग',
-        title_od: 'ଫୋର୍କିଂ ଏବଂ କ୍ଲୋନିଂ',
-        subtitle: 'Making your own copy to play with',
-        subtitle_hi: 'सीखने के लिए अपनी प्रतिलिपि बनाना',
-        subtitle_od: 'ଶିଖିବା ପାଇଁ ନିଜର ଏକ କପି ତିଆରି କରିବା',
+        title: 'Forking, Cloning & Navigation',
+        title_hi: 'फ़ोर्किंग, क्लोनिंग और नेविगेशन',
+        title_od: 'ଫୋର୍କିଂ, କ୍ଲୋନିଂ ଏବଂ ନେଭିଗେସନ୍',
+        subtitle: 'Making your copy and reading the codebase',
+        subtitle_hi: 'अपनी कॉपी बनाना और कोडबेस समझना',
+        subtitle_od: 'ନିଜର ଏକ କପି ତିଆରି କରିବା ଏବଂ କୋଡ୍ ବୁଝିବା',
         xpReward: 75,
         icon: '🍴',
-        description: 'Learn how to make your own copy of a project and get it onto your computer.',
+        description: 'Complete all theory! Meet Elda and Rowan at The Old Copyworks to learn Forking, Cloning, folder organization, issues, and contributing etiquette.',
         content: [
             {
-                heading: 'What is a fork?',
-                body: `A <span class="jargon" data-term="fork">fork</span> is your personal copy of someone else's repository on GitHub. It lives under your own account, so you can change anything you want without affecting the original project. It's like photocopying a library book — the original stays on the shelf.`
+                heading: 'Fork vs Clone: Cloud copy vs Machine copy',
+                body: `A <span class="jargon" data-term="fork">fork</span> is your personal copy on GitHub under your account. <span class="jargon" data-term="clone">Cloning</span> downloads that repository down to your computer so you can edit it locally.`
             },
             {
-                heading: 'Cloning: download to your machine',
-                body: `<span class="jargon" data-term="clone">Cloning</span> downloads a copy of a repository from GitHub to your own computer. After cloning, you have all the files and the full history right on your machine, ready to explore and edit.`
+                heading: 'Navigating unfamiliar folders',
+                body: `Most projects organize code into predictable folders: <code>src</code> (source code), <code>tests</code>, and <code>docs</code>. Always look for the entry point such as <code>index.html</code> or <code>main.py</code> to see how components connect.`
             },
             {
-                heading: 'The fork-clone workflow',
-                body: `Here's the typical beginner flow:\n\n1. Find a project you want to contribute to\n2. Click "Fork" on GitHub — now you have your own copy online\n3. Clone your fork to your computer\n4. Make changes locally\n5. Push your changes back up to your fork\n6. Ask the original project to accept your changes`
+                heading: 'Issues & finding good beginner tasks',
+                body: `Check <span class="jargon" data-term="issue">issues</span> on GitHub to see what bugs or improvements need help. Maintainers mark approachable tasks with the <span class="jargon" data-term="good-first-issue">good first issue</span> label for newcomers.`
             },
             {
-                heading: 'Try it yourself',
-                body: `Don't worry about doing this for real yet — Chapter 5 will match you to a specific project, and Chapter 6 will walk you through every step. For now, just understand the idea: fork = your online copy, clone = your local copy.`
+                heading: 'Contributing guide & etiquette',
+                body: `Always read the <span class="jargon" data-term="contributing-guide">CONTRIBUTING.md</span> guide! Maintainers are volunteers. Be specific about your findings, polite, and patient when discussing solutions.`
             }
         ]
     },
     {
         id: 3,
-        title: 'Reading an Unfamiliar Codebase',
-        title_hi: 'अनजान कोडबेस को समझना',
-        title_od: 'ନୂତନ କୋଡବେସ୍ ପଢ଼ିବା',
-        subtitle: 'Finding your way in someone else\'s project',
-        subtitle_hi: 'किसी और के प्रोजेक्ट में अपना रास्ता खोजना',
-        subtitle_od: 'ଅନ୍ୟର ପ୍ରୋଜେକ୍ଟରେ ନିଜ ରାସ୍ତା ଖୋଜିବା',
+        title: 'Hands-on: Clone & Inspect',
+        title_hi: 'अभ्यास: क्लोन और निरीक्षण',
+        title_od: 'ପ୍ରାକ୍ଟିସ୍: କ୍ଲୋନ୍ ଏବଂ ନିରୀକ୍ଷଣ',
+        subtitle: 'Running git clone, cd, and git status',
+        subtitle_hi: 'git clone, cd, और git status चलाना',
+        subtitle_od: 'git clone, cd, ଏବଂ git status ଚଲାଇବା',
         xpReward: 100,
-        icon: '🗺️',
-        description: 'Real projects have thousands of files. Learn where to look first and how to make sense of code you didn\'t write.',
+        icon: '💻',
+        description: 'Theory is complete — time for hands-on commands! Learn clone, cd, and status with Maren and practice simultaneously in the terminal with Tarek.',
         content: [
             {
-                heading: 'Start with the README',
-                body: `Every well-maintained project has a <span class="jargon" data-term="readme">README</span> file. This is your map. It usually explains what the project does, how to set it up, and how to contribute. Always read this first.`
+                heading: 'Cloning from GitHub',
+                body: `Run <code>git clone &lt;repo-url&gt;</code> to download the entire project repository to your local working directory.`
             },
             {
-                heading: 'Look at the file structure',
-                body: `Before reading any code, look at the folder names. Most projects organize code into folders like "src" (source code), "tests", "docs" (documentation), and "config". The folder names tell you where things live.`
+                heading: 'Entering the directory',
+                body: `Use <code>cd &lt;folder-name&gt;</code> (change directory) to step inside the project folder you just cloned.`
             },
             {
-                heading: 'Find the entry point',
-                body: `Every program has a starting point — the file that runs first. In a web project, it might be "index.html" or "app.js". In Python, look for "main.py" or "__main__.py". Finding the entry point shows you how the pieces connect.`
-            },
-            {
-                heading: 'Read issues, not just code',
-                body: `<span class="jargon" data-term="issue">Issues</span> on GitHub are where people report bugs and request features. Reading open issues tells you what's broken or missing — and what might be a good place for you to help.`
+                heading: 'Checking git status',
+                body: `Run <code>git status</code> to see your active branch and ensure your working directory tree is clean.`
             }
         ]
     },
     {
         id: 4,
-        title: 'Talking to a Maintainer',
-        title_hi: 'मेंटेनर से बातचीत करना',
-        title_od: 'ମେଣ୍ଟେନରଙ୍କ ସହ କଥାବାର୍ତ୍ତା',
-        subtitle: 'How to ask a question without being annoying',
-        subtitle_hi: 'सही शिष्टाचार से प्रश्न कैसे पूछें',
-        subtitle_od: 'ସଠିକ୍ ଉପାୟରେ ପ୍ରଶ୍ନ କିପରି ପଚାରିବେ',
+        title: 'Hands-on: Branching Out',
+        title_hi: 'अभ्यास: ब्रांच बनाना',
+        title_od: 'ପ୍ରାକ୍ଟିସ୍: ବ୍ରାଞ୍ଚ୍ ତିଆରି କରିବା',
+        subtitle: 'Never touch main: git branch and checkout',
+        subtitle_hi: 'सुरक्षित ब्रांचिंग: git branch और checkout',
+        subtitle_od: 'ସୁରକ୍ଷିତ ବ୍ରାଞ୍ଚ୍: git branch ଏବଂ checkout',
         xpReward: 100,
-        icon: '💬',
-        description: 'Maintainers are busy humans. Learn the etiquette of asking for help on open-source projects.',
+        icon: '🌿',
+        description: 'Learn why developers never work directly on main with Fenwick, and practice creating branches in the terminal with Nia.',
         content: [
             {
-                heading: 'Who is a maintainer?',
-                body: `A <span class="jargon" data-term="maintainer">maintainer</span> is the person (or team) who manages a project — they review contributions, merge changes, and keep things running. They're usually volunteers doing this in their free time.`
+                heading: 'The golden rule of branches',
+                body: `Never edit directly on the <code>main</code> branch! A <span class="jargon" data-term="branch">branch</span> isolates your new work in a safe sandbox.`
             },
             {
-                heading: 'Read the contributing guide first',
-                body: `Most projects have a <span class="jargon" data-term="contributing-guide">CONTRIBUTING.md</span> file that explains how they want you to contribute. Reading this before asking a question shows respect for their time and process.`
+                heading: 'Listing existing branches',
+                body: `Run <code>git branch</code> to see all local branches and see which one you are currently working on (marked with *).`
             },
             {
-                heading: 'How to write a good comment',
-                body: `When commenting on an issue:\n\n• Say what you tried and what happened\n• Be specific — "it doesn't work" isn't helpful\n• Show the exact error message if there is one\n• Be polite and patient — responses can take days\n• Say thank you when someone helps`
-            },
-            {
-                heading: 'Claiming an issue',
-                body: `If you want to work on an issue, leave a comment saying "I'd like to work on this." Some projects use labels like <span class="jargon" data-term="good-first-issue">"good first issue"</span> to mark tasks suitable for newcomers. Wait for a maintainer to acknowledge before starting.`
+                heading: 'Creating your feature branch',
+                body: `Run <code>git checkout -b &lt;branch-name&gt;</code> to create a new branch and switch to it immediately in one single command.`
             }
         ]
     },
     {
         id: 5,
-        title: 'Finding Your Match',
-        title_hi: 'अपने लिए सही प्रोजेक्ट ढूँढना',
-        title_od: 'ଆପଣଙ୍କ ପାଇଁ ଉପଯୁକ୍ତ ପ୍ରୋଜେକ୍ଟ',
-        subtitle: 'A real repository, matched to you',
-        subtitle_hi: 'एक असली रिपॉजिटरी, आपके कौशल के अनुसार',
-        subtitle_od: 'ଏକ ପ୍ରକୃତ ରିପୋଜିଟୋରୀ',
+        title: 'Hands-on: Staging & Commits',
+        title_hi: 'अभ्यास: स्टेजिंग और कमिट्स',
+        title_od: 'ପ୍ରାକ୍ଟିସ୍: ଷ୍ଟେଜିଂ ଏବଂ କମିଟ୍',
+        subtitle: 'git status, git add, and git commit',
+        subtitle_hi: 'git status, git add, और git commit',
+        subtitle_od: 'git status, git add, ଏବଂ git commit',
         xpReward: 150,
         icon: '🏕️',
-        description: 'We scan real GitHub repositories and find one that fits your skill level and language. Watch your camp build itself.',
+        description: 'Learn staging and snapshot creation with Sage Oren, and practice git add and commit in the terminal with Kaelen.',
         isCampChapter: true,
         content: [
             {
-                heading: 'How matching works',
-                body: `We look at real, active projects on GitHub and score them on three things:\n\n• <strong>Language fit</strong> — does the project use a language you know or are learning?\n• <strong>Difficulty</strong> — are there issues labeled for beginners?\n• <strong>Maintainer responsiveness</strong> — does someone actually respond when contributors ask questions?`
+                heading: 'Staging your edits',
+                body: `When you edit a file, run <code>git add .</code> to stage your changes, packaging them for the upcoming checkpoint.`
             },
             {
-                heading: 'Your camp builds itself',
-                body: `When we find a match, you'll see it unfold as a camp — each piece of data becomes a structure on your map. Watch as we read the README, count the issues, check for beginner labels, and verify that the maintainers are active.`
+                heading: 'Sealing the snapshot commit',
+                body: `Run <code>git commit -m "your message"</code> with a clear description of what was fixed or added.`
             },
             {
-                heading: 'Your scored result',
-                body: `After the camp builds, you'll see a confidence card showing exactly why this project was chosen for you. No black box — every score is visible.`
+                heading: 'Reviewing history with git log',
+                body: `Run <code>git log --oneline</code> to see your saved checkpoints clearly listed in Git history.`
             }
         ]
     },
     {
         id: 6,
-        title: 'Your First Pull Request',
-        title_hi: 'आपका पहला पुल रिक्वेस्ट (PR)',
-        title_od: 'ଆପଣଙ୍କର ପ୍ରଥମ ପୁଲ୍ ରିକ୍ୱେଷ୍ଟ',
-        subtitle: 'Ship it — for real',
-        subtitle_hi: 'असली बदलाव सबमिट करें',
-        subtitle_od: 'ପ୍ରକୃତ ପରିବର୍ତ୍ତନ ସବମିଟ୍ କରନ୍ତୁ',
+        title: 'Hands-on: Push & The Real PR',
+        title_hi: 'अभ्यास: पुश और पहला PR',
+        title_od: 'ପ୍ରାକ୍ଟିସ୍: ପୁଶ୍ ଏବଂ ପ୍ରଥମ PR',
+        subtitle: 'git remote, git push, and opening your PR',
+        subtitle_hi: 'git remote, git push, और पुल रिक्वेस्ट',
+        subtitle_od: 'git remote, git push, ଏବଂ ପୁଲ୍ ରିକ୍ୱେଷ୍ଟ',
         xpReward: 200,
         icon: '🚀',
-        description: 'Follow the step-by-step guide to fork the matched repo, make a change, and open your very first pull request.',
+        description: 'Learn remote management and push commands with Captain Voss, and launch your final push in the terminal with Lyra to access your real matched GitHub issue!',
         content: [
             {
-                heading: 'The PR checklist',
-                body: `A <span class="jargon" data-term="pull-request">pull request</span> (PR) is how you suggest your changes to the original project. Here's the step-by-step:\n\n1. Fork the repository\n2. Clone your fork to your computer\n3. Create a new <span class="jargon" data-term="branch">branch</span> for your change\n4. Make your edit\n5. <span class="jargon" data-term="commit">Commit</span> your change with a clear message\n6. Push to your fork\n7. Open a pull request on the original repo`
+                heading: 'Checking remote links',
+                body: `Run <code>git remote -v</code> to verify the remote repository URLs connected to your local clone.`
             },
             {
-                heading: 'Writing a good PR description',
-                body: `Your PR description should explain:\n\n• What you changed and why\n• Which issue it fixes (reference it with "#" and the issue number)\n• Any questions you have for the reviewer\n\nKeep it simple and clear. Maintainers read dozens of PRs — make theirs easy.`
+                heading: 'Pushing branch to GitHub',
+                body: `Run <code>git push origin &lt;branch-name&gt;</code> to upload your commits up to your fork on GitHub.`
             },
             {
-                heading: 'What happens next',
-                body: `After you open your PR, the maintainer will review it. They might:\n\n• Approve and merge it ✅\n• Ask for changes 🔄\n• Leave comments with suggestions 💬\n\nThis is normal! Even experienced developers get review feedback. Respond politely, make requested changes, and push again.`
-            },
-            {
-                heading: 'You did it 🎉',
-                body: `Once your PR is merged, your contribution is part of the project forever. You'll appear in the contributors list, and you'll have made your first real open-source contribution. Welcome to the community.`
+                heading: 'Opening your real Pull Request',
+                body: `Once pushed, visit your fork on GitHub and click "Compare & pull request" to submit your work to the project maintainers!`
             }
         ]
     }

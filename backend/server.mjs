@@ -17,8 +17,10 @@ const PORT = process.env.PORT || 3001;
 // Middleware
 app.use(cors()); // Allow frontend to talk to backend
 app.use(express.json());
-// Serve frontend assets and pages statically
-app.use(express.static(ROOT_DIR));
+// Serve frontend assets and pages statically when running locally
+if (!process.env.VERCEL) {
+    app.use(express.static(ROOT_DIR));
+}
 
 // Curated fallbacks if GitHub rate limit is reached or network is unavailable
 const FALLBACK_ISSUES = {
@@ -101,11 +103,16 @@ function fetchGitHubAPI(path, token) {
 
 // --- API ENDPOINTS ---
 
+// Health check endpoint
+app.get(['/api', '/api/health', '/health'], (req, res) => {
+    res.json({ status: "ok", app: "OSS Quest Backend", vercel: !!process.env.VERCEL });
+});
+
 /**
  * GET /api/progress
  * Fetches the user's progress.
  */
-app.get('/api/progress', async (req, res) => {
+app.get(['/api/progress', '/progress'], async (req, res) => {
     try {
         const authHeader = req.headers.authorization || '';
         const userId = authHeader.replace('Bearer ', '').trim();
@@ -124,7 +131,7 @@ app.get('/api/progress', async (req, res) => {
  * POST /api/progress
  * Saves the user's progress.
  */
-app.post('/api/progress', async (req, res) => {
+app.post(['/api/progress', '/progress'], async (req, res) => {
     try {
         const authHeader = req.headers.authorization || '';
         const userId = authHeader.replace('Bearer ', '').trim();
@@ -144,7 +151,7 @@ app.post('/api/progress', async (req, res) => {
  * Fetches a GitHub issue and scores it using the local Strands Agent.
  * Expects { language, skillLevel } in body.
  */
-app.post('/api/match', async (req, res) => {
+app.post(['/api/match', '/match'], async (req, res) => {
     try {
         // 1. Get user profile details
         const { language = 'javascript', skillLevel = 'beginner' } = req.body;

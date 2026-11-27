@@ -42,9 +42,8 @@ export class NPC {
         ctx.fill();
 
         const radius = 17;
-        // Attempt to load NPC-specific sprite (e.g. 'borin_sprite')
-        let img = Assets.getImage(this.id + '_sprite');
-        if (!img) img = Assets.getImage('borin_sprite'); // Fallback to borin_sprite
+        // Attempt to load NPC-specific sprite or portrait (e.g. 'borin_sprite', 'elda')
+        let img = Assets.getImage(this.id + '_sprite') || Assets.getImage(this.id) || Assets.getImage('borin_sprite');
 
         if (img) {
             ctx.save();

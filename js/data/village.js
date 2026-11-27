@@ -31,7 +31,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 750, y: 650 },
         bounds: { minX: 380, maxX: 1150, minY: 350, maxY: 750 },
         exitZone: 'bottom',
-        npcId: 'borin', npcPos: { x: 700, y: 500 }
+        npcId: 'borin', npcPos: { x: 640, y: 500 },
+        npcs: [
+            { id: 'borin', x: 640, y: 500 },
+            { id: 'pip', x: 800, y: 500 }
+        ]
     },
     2: {
         id: 2, name: "The Old Copyworks", name_hi: "द ओल्ड कॉपीवर्क्स", name_od: "ଦ ଓଲ୍ଡ କପିୱାର୍କ୍ସ",
@@ -39,7 +43,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 800, y: 700 },
         bounds: { minX: 400, maxX: 1200, minY: 300, maxY: 850 },
         exitZone: 'bottom',
-        npcId: 'elda', npcPos: { x: 800, y: 400 }
+        npcId: 'elda', npcPos: { x: 700, y: 440 },
+        npcs: [
+            { id: 'elda', x: 700, y: 440 },
+            { id: 'rowan', x: 860, y: 440 }
+        ]
     },
     3: {
         id: 3, name: "The Reading Grove", name_hi: "द रीडिंग ग्रोव", name_od: "ଦ ରିଡିଙ୍ଗ ଗ୍ରୋଭ୍",
@@ -47,7 +55,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 800, y: 600 },
         bounds: { minX: 300, maxX: 1300, minY: 200, maxY: 800 },
         exitZone: 'left',
-        npcId: 'maren', npcPos: { x: 850, y: 450 }
+        npcId: 'maren', npcPos: { x: 740, y: 450 },
+        npcs: [
+            { id: 'maren', x: 740, y: 450 },
+            { id: 'tarek', x: 900, y: 450 }
+        ]
     },
     4: {
         id: 4, name: "The Speaking Well", name_hi: "द स्पीकिंग वेल", name_od: "ଦ ସ୍ପିକିଙ୍ଗ ୱେଲ୍",
@@ -55,7 +67,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 800, y: 700 },
         bounds: { minX: 400, maxX: 1200, minY: 300, maxY: 850 },
         exitZone: 'bottom',
-        npcId: 'fenwick', npcPos: { x: 800, y: 400 }
+        npcId: 'fenwick', npcPos: { x: 700, y: 440 },
+        npcs: [
+            { id: 'fenwick', x: 700, y: 440 },
+            { id: 'nia', x: 860, y: 440 }
+        ]
     },
     5: {
         id: 5, name: "The Proving Grounds", name_hi: "द प्रूविंग ग्राउंड्स", name_od: "ଦ ପ୍ରୁଭିଙ୍ଗ ଗ୍ରାଉଣ୍ଡ୍ସ",
@@ -63,7 +79,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 400, y: 800 },
         bounds: { minX: 200, maxX: 1400, minY: 200, maxY: 900 },
         exitZone: 'bottom-left',
-        npcId: 'oren', npcPos: { x: 800, y: 500 }
+        npcId: 'oren', npcPos: { x: 720, y: 500 },
+        npcs: [
+            { id: 'oren', x: 720, y: 500 },
+            { id: 'kaelen', x: 880, y: 500 }
+        ]
     },
     6: {
         id: 6, name: "The Gate of Merging", name_hi: "द गेट ऑफ़ मर्जिंग", name_od: "ଦ ଗେଟ୍ ଅଫ୍ ମର୍ଜିଂ",
@@ -71,7 +91,11 @@ export const VILLAGES_OPENSOURCE = {
         spawn: { x: 800, y: 800 },
         bounds: { minX: 400, maxX: 1200, minY: 300, maxY: 900 },
         exitZone: 'bottom',
-        npcId: 'voss', npcPos: { x: 800, y: 400 }
+        npcId: 'voss', npcPos: { x: 720, y: 440 },
+        npcs: [
+            { id: 'voss', x: 720, y: 440 },
+            { id: 'lyra', x: 880, y: 440 }
+        ]
     }
 };
 
@@ -187,13 +211,19 @@ export function getVillageDef(pathId, villageId) {
 }
 
 export const NPCS = {
-    // Open Source Quest
+    // Open Source Quest (Mentor + Companion in each Level)
     borin: { id: 'borin', name: 'Borin', role: 'the Forge-Keeper', chapterId: 1, colors: { skin: '#e8b87a', shirt: '#B4502A' } },
+    pip: { id: 'pip', name: 'Pip', role: 'the Forge Apprentice', chapterId: 1, colors: { skin: '#ffd090', shirt: '#C86432' } },
     elda: { id: 'elda', name: 'Elda', role: 'the Scribe', chapterId: 2, colors: { skin: '#e8c89a', shirt: '#5B4A8A' } },
+    rowan: { id: 'rowan', name: 'Rowan', role: 'the Scribe Navigator', chapterId: 2, colors: { skin: '#d8b88a', shirt: '#7B6A9A' } },
     maren: { id: 'maren', name: 'Maren', role: 'the Cartographer', chapterId: 3, colors: { skin: '#d4a06a', shirt: '#4A6E3A' } },
+    tarek: { id: 'tarek', name: 'Tarek', role: 'the Terminal Scout', chapterId: 3, colors: { skin: '#c4905a', shirt: '#2E8B57' } },
     fenwick: { id: 'fenwick', name: 'Fenwick', role: 'the Courier', chapterId: 4, colors: { skin: '#c89a6a', shirt: '#8B6914' } },
+    nia: { id: 'nia', name: 'Nia', role: 'the Branch Specialist', chapterId: 4, colors: { skin: '#e0b880', shirt: '#D2691E' } },
     oren: { id: 'oren', name: 'Sage Oren', role: 'the Watcher', chapterId: 5, colors: { skin: '#e0c8a0', shirt: '#4A5A6E' } },
+    kaelen: { id: 'kaelen', name: 'Kaelen', role: 'the Commit Master', chapterId: 5, colors: { skin: '#d0a878', shirt: '#3B5998' } },
     voss: { id: 'voss', name: 'Captain Voss', role: 'the Gatekeeper', chapterId: 6, colors: { skin: '#d0a878', shirt: '#5A4A3A' } },
+    lyra: { id: 'lyra', name: 'Lyra', role: 'the Gate Terminal Guide', chapterId: 6, colors: { skin: '#e8c090', shirt: '#8A2BE2' } },
 
     // Java Quest
     thorne: { id: 'thorne', name: 'Master Thorne', role: 'the Mill Operator', chapterId: 1, colors: { skin: '#e8b87a', shirt: '#8B4513' } },

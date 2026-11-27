@@ -57,11 +57,21 @@ export class VillageScene {
         this.player = new Character(this.villageDef.spawn.x, this.villageDef.spawn.y);
         this.player.speed = 250;
         
-        // Spawn NPC
-        if (this.villageDef.npcId) {
+        // Spawn NPCs
+        if (Array.isArray(this.villageDef.npcs) && this.villageDef.npcs.length > 0) {
+            for (const n of this.villageDef.npcs) {
+                const npcDef = NPCS[n.id];
+                if (npcDef) {
+                    const npc = new NPC({ ...npcDef, x: n.x, y: n.y });
+                    this.npcs.push(npc);
+                }
+            }
+        } else if (this.villageDef.npcId) {
             const npcDef = NPCS[this.villageDef.npcId];
-            const npc = new NPC({ ...npcDef, x: this.villageDef.npcPos.x, y: this.villageDef.npcPos.y });
-            this.npcs.push(npc);
+            if (npcDef) {
+                const npc = new NPC({ ...npcDef, x: this.villageDef.npcPos.x, y: this.villageDef.npcPos.y });
+                this.npcs.push(npc);
+            }
         }
         
         // Spawn an ambient animal as a test (e.g. at spawn + 100)
@@ -87,10 +97,15 @@ export class VillageScene {
             this._updatePlayer(dt);
             
             let activeInteractable = null;
+            let minDistance = Infinity;
             for (const npc of this.npcs) {
                 npc.updateNPC(dt, this.player);
                 if (npc.isPlayerNear && npc.questState !== 'locked') {
-                    activeInteractable = npc;
+                    const dist = Math.hypot(this.player.px - npc.px, this.player.py - npc.py);
+                    if (dist < minDistance) {
+                        minDistance = dist;
+                        activeInteractable = npc;
+                    }
                 }
             }
             this._activeNpc = activeInteractable;
@@ -125,7 +140,7 @@ export class VillageScene {
         
         this.dialogue.onComplete = (npc, xp) => this._onQuestComplete(npc, xp);
         this.dialogue.onTriggerCamp = (npc) => this._runCampReveal(npc);
-        this.dialogue.onTriggerTerminal = (npc) => this._runTerminal(npc);
+        this.dialogue.onTriggerTerminal = (npc, level, resumeIdx) => this._runTerminal(npc, level, resumeIdx);
 
         // Mobile touch controls
         this.touchControls = new TouchControls();
@@ -565,14 +580,22 @@ export class VillageScene {
         });
     }
 
-    _runTerminal(npc) {
-        const repo = window.matchedRepoInfo || { repoName: "facebook/react", repoUrl: "https://github.com/facebook/react" };
+    _runTerminal(npc, level = 6, resumeIdx = null) {
+        const repo = window.matchedRepoInfo || { repoName: "firstcontributions/first-contributions", repoUrl: "https://github.com/firstcontributions/first-contributions" };
+        const termLevel = level || npc.chapterId || 6;
         this.terminal.start(repo, () => {
-            this._onQuestComplete(npc, 200);
-            // Reopen Voss's dialogue for the concluding wrap-up and issue handoff
+            const xp = termLevel === 6 ? 200 : (termLevel === 5 ? 150 : 100);
+            this._onQuestComplete(npc, xp);
+            // Reopen dialogue at conclusion node if available
             this.dialogue.open(npc, this.progress.language);
-            this.dialogue._showNode(3);
-        });
+            const script = this.dialogue.script;
+            if (script && script.nodes) {
+                const targetIdx = (typeof resumeIdx === 'number' && resumeIdx < script.nodes.length)
+                    ? resumeIdx
+                    : (script.nodes.length - 1);
+                this.dialogue._showNode(targetIdx);
+            }
+        }, { level: termLevel });
     }
 
     destroy() {

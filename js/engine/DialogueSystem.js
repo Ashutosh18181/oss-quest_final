@@ -216,7 +216,9 @@ export class DialogueSystem {
 
         if (node.triggerTerminal && this.onTriggerTerminal) {
             this.close();
-            this.onTriggerTerminal(this.currentNpc);
+            const terminalLevel = node.terminalLevel || this.currentNpc.chapterId || 6;
+            const resumeNodeIdx = this.currentNodeIdx + 1;
+            this.onTriggerTerminal(this.currentNpc, terminalLevel, resumeNodeIdx);
             return;
         }
 
