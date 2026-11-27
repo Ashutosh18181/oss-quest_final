@@ -10,6 +10,7 @@ import { scoreIssueWithAgent } from './strands_agent.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.join(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -18,7 +19,7 @@ const PORT = process.env.PORT || 3001;
 app.use(cors()); // Allow frontend to talk to backend
 app.use(express.json());
 // Serve frontend assets and pages statically
-app.use(express.static(ROOT_DIR));
+app.use(express.static(PUBLIC_DIR));
 
 // Curated fallbacks if GitHub rate limit is reached or network is unavailable
 const FALLBACK_ISSUES = {
@@ -228,7 +229,7 @@ app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) {
         return next();
     }
-    res.sendFile(path.join(ROOT_DIR, 'index.html'));
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
 if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {

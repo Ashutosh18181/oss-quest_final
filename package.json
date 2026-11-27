@@ -5,7 +5,8 @@
   "description": "OSS Quest — Open Source Contribution RPG",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "echo 'Ready for Vercel deployment'"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
